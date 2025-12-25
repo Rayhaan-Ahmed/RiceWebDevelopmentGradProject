@@ -1,0 +1,282 @@
+  /*Misc stuff*/
+  @font-face {
+    font-family: 'Ubuntu';
+    src: url('../fonts/Ubuntu-Regular.ttf') format('truetype');
+    font-weight: normal;
+    font-style: normal;
+  }
+  hr{
+    border-color: #F4F1DE;
+    border-width: 5px;
+    border-style: outset;
+
+  }
+    html,body{
+    display: flex;
+    flex-direction: column;
+    background: linear-gradient(180deg, #6D597A, #E56B6F, #EAAC8B);
+    background-attachment: fixed;
+    background-repeat: no-repeat;
+    background-size: cover;
+}
+/*Main Containers*/
+.profileContent {
+  display: flex;
+  flex: 1;
+  gap: 7vw;
+  padding: 1rem;
+}
+/*---------------------------------------------------
+                   PROF BAR BLOCK
+                   (reuse nav)
+-----------------------------------------------------*/
+.navbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+   padding: 0.75rem 2rem;
+
+  .MainLogo {
+    height: 45px;
+
+  }
+
+  .navbarActions {
+
+    display: flex;
+    gap: 0.75rem;
+
+    button {
+      font-family: "Ubuntu";
+      background-color: #F4F1DE;
+      color: #6D4789;
+      font-weight: 600;
+      padding: 0.5rem 1rem;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+
+      &:hover {
+        background-color: #6D4789;
+        color: #F4F1DE;
+      }
+    }
+  }
+}
+
+.ProfDisplay {
+        font-family: 'Ubuntu';
+        background-color: #F4F1DE;
+        flex-shrink: 0;
+        padding: 1.5rem;
+        border-radius: 12px;
+        width:45vw;
+        height: 80vh;
+        flex-direction: column;
+        justify-content: space-between;
+        box-sizing: border-box;
+        transition: box-shadow 0.2s ease, transform 0.2s ease;
+        overflow-x: hidden;
+        overflow-y: hidden;
+  h3 {
+
+    font-size: 1rem;
+    font-weight: 700;
+    color: #6D4789;
+    margin-bottom: 0.75rem;
+    padding-bottom: 0.5rem;
+    text-align: center;
+  }
+  .userBlock {
+    color:#15181F;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    .UserImg {
+    width: 100px;
+    height: 100px;
+    object-fit: cover;
+    border: 2px solid #EAAC8B;
+    }
+
+    .username {
+      font-weight: 600;
+      font-size: 1.5rem;
+      text-align: center;
+      margin: 0;
+    }
+    .userHeadline {
+      font-size: 1rem;
+      color: #6D4789;
+      margin: 0;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+
+    }
+    input {
+    font-family: 'Ubuntu';
+    margin: 0.1;
+
+        background-color: #F4F1DE;
+        flex: 1;
+        padding: 0.5rem 0.75rem;
+        border: 1px solid #EAAC8B;
+        border-radius: 6px;
+        font-size: 0.9rem;
+        transition: border 0.2s ease;
+        min-width: 0;
+
+      &:focus {
+        outline: none;
+        border-color: #C76B56;
+      }
+    }
+      .ImageUpload {
+    display: none;
+  }
+.linkButtons{
+  button{
+      background-color: #6d4789;
+    color: #f4f1de;
+    border: none;
+    border-radius: 8px;
+    padding: 0.5rem 0.8rem;
+
+    cursor: pointer;
+    font-family: 'Ubuntu';
+    font-size: 0.9rem;
+    font-weight: 600;
+    transition: background 0.2s ease, transform 0.1s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+
+    &:hover {
+      background-color: #622d71;
+        transform: scale(1.05);
+
+    }
+  }
+}
+    label.uploadLabel {
+    margin-top: 1rem;
+    background-color: #6d4789;
+    color: #f4f1de;
+    border: none;
+    border-radius: 8px;
+    padding: 0.5rem 0.8rem;
+
+    cursor: pointer;
+    font-family: 'Ubuntu';
+    font-size: 0.9rem;
+    font-weight: 600;
+    transition: background 0.2s ease, transform 0.1s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+
+    &:hover {
+      background-color: #622d71;
+        transform: scale(1.05);
+
+    }
+  }
+
+  }
+  &:hover{
+    box-shadow: 8px 10px rgba(21, 24, 31, 1);
+    transform: scale(1.01);
+  }
+}
+
+
+.ProfEdit {
+        font-family: 'Ubuntu';
+        background-color: #F4F1DE;
+        flex-shrink: 0;
+        padding: 1.5rem;
+        border-radius: 12px;
+        width:45vw;
+        height: 80vh;
+        flex-direction: column;
+        justify-content: space-between;
+        box-sizing: border-box;
+
+        overflow-x: hidden;
+        overflow-y: hidden;
+        transition: box-shadow 0.2s ease, transform 0.2s ease;
+          &:hover{
+    box-shadow: 8px 10px rgba(21, 24, 31, 1);
+    transform: scale(1.01);
+  }
+  h3 {
+
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: #6D4789;
+    margin-bottom: 0.75rem;
+    padding-bottom: 0.5rem;
+    text-align: center;
+  }
+  .userBlock {
+    color:#15181F;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    input {
+    font-family: 'Ubuntu';
+    margin: 0.1;
+
+      width: 300px;
+      max-width: 300px;
+        background-color: #F4F1DE;
+        flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+        padding: 0.5rem 0.75rem;
+        border: 1px solid #EAAC8B;
+        border-radius: 6px;
+        font-size: 0.9rem;
+        transition: border 0.2s ease;
+        min-width: 0;
+
+      &:focus {
+        outline: none;
+        border-color: #C76B56;
+      }
+    }
+      button {
+        font-family: 'Ubuntu';
+        border: none;
+        border-radius: 6px;
+        padding: 0.5rem 1rem;
+        cursor: pointer;
+        font-weight: 600;
+        font-size: 0.9rem;
+        background-color: #6D4789;
+        color: #F4F1DE;
+        transition: background 0.2s ease, transform 0.1s ease;
+
+        &:hover {
+          transform: scale(1.05);
+          background-color: #622d71;
+        }
+    }
+
+.error {
+  color: #E56B6F;
+  font-size: 0.85rem;
+  margin-top: 0.25rem;
+
+  text-align: left;
+    word-wrap: break-word;
+    overflow-wrap: break-word;
+}
+}
+}

@@ -1,0 +1,730 @@
+  /*Misc stuff*/
+  @font-face {
+    font-family: 'Ubuntu';
+    src: url('../fonts/Ubuntu-Regular.ttf') format('truetype');
+    font-weight: normal;
+    font-style: normal;
+  }
+  hr{
+    border-color: #F4F1DE;
+    border-width: 5px;
+    border-style: outset;
+
+  }
+  html,body{
+    display: flex;
+    flex-direction: column;
+    background: linear-gradient(180deg, #6D597A, #E56B6F, #EAAC8B);
+    background-attachment: fixed;
+    background-repeat: no-repeat;
+    background-size: cover;
+}
+/*Main Containers*/
+.mainContent {
+  display: flex;
+  flex: 1;
+  gap: 1rem;
+  padding: 1rem;
+}
+/*---------------------------------------------------
+                   POST FEED BLOCK
+-----------------------------------------------------*/
+.postFeed {
+  font-family: 'Ubuntu';
+  flex: 1;
+  border-radius: 12px;
+  padding: 2rem 0;
+  margin: 0 1rem;
+  margin-right: 2.5rem;
+  height: 80vh;
+  overflow-y: auto;
+  overflow-x: hidden;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  scroll-behavior:auto;
+scroll-snap-type: mandatory y;
+  perspective: 1000px;
+
+   scrollbar-gutter: stable;
+
+  &::-webkit-scrollbar {
+    width: 10px;
+    background: transparent;
+  }
+
+  &::-webkit-scrollbar-track {
+    background: transparent;
+    margin-block: 6px;
+  }
+
+  &::-webkit-scrollbar-thumb {
+    background-color: rgba(109, 71, 137, 0.5);
+    border-radius: 10px;
+    border: 2px solid transparent;
+    background-clip: padding-box;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+  }
+
+  &::-webkit-scrollbar-thumb:hover {
+    background-color: rgba(98, 45, 113, 0.8);
+    transform: scaleX(1.1);
+  }
+  scrollbar-width: thin;
+  scrollbar-color: rgba(109, 71, 137, 0.5) transparent;
+
+
+
+  .postCard {
+        scroll-snap-align: center;
+        background-color: #F4F1DE;
+        border-radius: 12px;
+
+        padding: 1.25rem;
+        margin: 1.5rem 0;
+        width: 100%;
+        max-width: 600px;
+        text-align: center;
+        transition: transform 0.3s ease, opacity 0.3s ease, box-shadow 0.3s ease;
+        will-change: transform, opacity;
+
+        opacity: 1;
+        transform: scale(0.85);
+
+    h4 {
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: #6D4789;
+      margin: 0;
+    }
+  .timestamp {
+    font-size: 1rem;
+    color: #374151;
+  }
+    p {
+    text-align: left;
+      font-size: 1.3rem;
+      color: #374151;
+      line-height: 1.4;
+      margin: 0.5rem 0;
+    }
+    img{
+        border: 2px solid #6D4789;
+        max-width: 75%;
+    }
+    a{
+    font-family: 'Ubuntu';
+    font-size:1rem;
+    color: #374151;
+    text-decoration: underline;
+    cursor: pointer;
+    }
+
+  textarea {
+    width: 90%;
+    height: 100px;
+    padding: 0.75rem;
+    resize: none;
+    color: #374151;
+    border: 1px solid #EAAC8B;
+    background-color: #F4F1DE;
+    border-radius: 6px;
+    font-family: inherit;
+    font-size: 1.2rem;
+
+    &:focus {
+        outline: none;
+        border-color: #C76B56;
+    }
+  }
+    .postCardButtons {
+      display: flex;
+      justify-content: center;
+      gap: 0.75rem;
+      margin-top: 0.5rem;
+
+      button {
+        border: none;
+        border-radius: 6px;
+        padding: 0.5rem 1rem;
+        cursor: pointer;
+        font-size: 0.9rem;
+        transition: background 0.2s ease, transform 0.1s ease;
+
+        &:hover {
+          transform: scale(1.05);
+        }
+
+        &:first-child {
+            font-family: 'Ubuntu';
+            background-color: #EAAC8B;
+            color: #F4F1DE;
+          &:hover {
+            background-color: #C76B56;
+          }
+        }
+
+        &:last-child {
+            font-family: 'Ubuntu';
+            background-color: #6D4789;
+            color: #F4F1DE;
+          &:hover {
+            background-color: #622d71;
+          }
+        }
+      }
+    }
+    .commentsSection {
+  margin-top: 1rem;
+  background-color: #F4F1DE;
+  border-radius: 8px;
+  padding: 0.75rem;
+  border: 1px solid #6D4789;
+  text-align: left;
+   font-family: 'Ubuntu';
+
+  .commentList {
+    max-height: 200px;
+    overflow-y: auto;
+    margin-bottom: 0.5rem;
+  }
+
+  .comment {
+    border-bottom: 1px solid #F4F1DE;
+    padding: 0.4rem 0;
+
+    strong {
+      color: #6D4789;
+    }
+
+    .time {
+      font-size: 0.75rem;
+      color: #888;
+      margin-left: 0.5rem;
+    }
+
+    p {
+      margin: 0.2rem 0 0 0.5rem;
+      font-size: 1rem;
+    }
+    a{
+    margin-left: 0.5rem;
+    font-size:1rem;
+    color: #374151;
+    text-decoration: underline;
+    cursor: pointer;
+    }
+   input {
+      flex: 1;
+      background: #F4F1DE;
+      border-radius: 6px;
+      border: 1px solid #EAAC8B;
+      padding: 0.4rem;
+      font-family: 'Ubuntu';
+    &:focus {
+        outline: none;
+        border-color: #C76B56;
+      }
+    }
+  }
+
+  .addComment {
+    display: flex;
+    gap: 0.5rem;
+
+    input {
+      flex: 1;
+      background: #F4F1DE;
+      border-radius: 6px;
+      border: 1px solid #EAAC8B;
+      padding: 0.4rem;
+      font-family: 'Ubuntu';
+    &:focus {
+        outline: none;
+        border-color: #C76B56;
+      }
+    }
+
+
+    button {
+      background-color: #6D4789;
+      color: #F4F1DE;
+      border: none;
+      border-radius: 6px;
+      padding: 0.4rem 0.8rem;
+      cursor: pointer;
+      font-family: 'Ubuntu';
+      &:hover {
+        background-color: #622d71;
+      }
+    }
+  }
+}
+
+  }
+
+}
+
+
+.feedArea {
+  flex: 1;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1rem;
+}
+/*---------------------------------------------------
+                   NEW POST BLOCK
+-----------------------------------------------------*/
+.newPostContainer {
+  font-family: 'Ubuntu';
+  margin: auto;
+  width: 250px;
+  margin-top: -0.5rem;
+  margin-right: 0.01rem;
+  display: flex;
+  flex-direction: column;
+  align-items:flex-end;
+}
+.toggleNewPost {
+  position: relative;
+  font-family: 'Ubuntu';
+  left:     7%;
+  transform: translateX(-50%);
+  z-index: 1;
+  background-color: #F4F1DE;
+  color: #6D597A;
+  border: none;
+  padding: 0.6rem 1.2rem;
+  border-radius: 8px 8px;
+  cursor: pointer;
+  font-weight: 500;
+  transition: background 0.2s ease, transform 0.2s ease,border-radius 0.3s ease;
+  margin-bottom: -1px;
+
+  &:hover {
+  color: #F4F1DE;
+  background-color: #6D597A;
+
+  }
+    &.active {
+    border-radius: 8px 8px 0 0;
+  }
+}
+
+.newPost {
+    width: 250px;
+    max-width: 250px;
+    z-index: 2;
+    height:80vh;
+    background: #F4F1DE;
+    border-radius: 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    max-height: 0;
+    overflow: hidden;
+    opacity: 0;
+    transition: opacity 0.3s ease, padding 0.3s ease;
+
+  &.visible {
+    max-height: 70vh;
+    opacity: 1;
+    padding: 1rem;
+  }
+
+  textarea {
+    width: 90%;
+    height: 100px;
+    padding: 0.75rem;
+    resize: none;
+    border: 1px solid #EAAC8B;
+    background-color: #F4F1DE;
+    border-radius: 6px;
+    font-family: inherit;
+    font-size: 0.95rem;
+
+    &:focus {
+        outline: none;
+        border-color: #C76B56;
+    }
+  }
+
+  .newPostActions {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-direction: column;
+  .ImageUpload {
+    display: none;
+  }
+
+  label.uploadLabel {
+    background-color: #6d4789;
+    color: #f4f1de;
+    border: none;
+    border-radius: 8px;
+    padding: 0.5rem 0.8rem;
+
+    cursor: pointer;
+    font-family: 'Ubuntu';
+    font-size: 0.9rem;
+    font-weight: 600;
+    transition: background 0.2s ease, transform 0.1s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+
+    &:hover {
+      background-color: #622d71;
+
+    }
+  }
+
+  .previewImg {
+    width: 50px;
+    height: 50px;
+    border-radius: 8px;
+    object-fit: cover;
+    border: 2px solid #6d4789;
+    margin-bottom: 1rem;
+  }
+    .actionButtons {
+      display: flex;
+      gap: 0.5rem;
+    }
+
+    .postBtn {
+        font-family: 'Ubuntu';
+        background-color: #6D4789;
+        color: #F4F1DE;
+        border: none;
+        border-radius: 6px;
+        padding: 0.5rem 0.8rem;
+        cursor: pointer;
+        font-weight: 600;
+        font-size: 0.9rem;
+        transition: background 0.2s ease;
+        white-space: nowrap;
+
+      &:hover {
+        background-color: #622d71;
+        color: #F4F1DE;
+      }
+    }
+    .cancelBtn {
+        font-family: 'Ubuntu';
+        background-color: #E56B6F;
+        color: white;
+        border: none;
+
+        border-radius: 6px;
+        padding: 0.5rem 0.8rem;
+        font-weight: 600;
+        font-size: 0.9rem;
+        cursor: pointer;
+        transition: background 0.2s ease;
+
+      &:hover {
+        background-color: rgb(193, 16, 87);
+      }
+    }
+  }
+
+  .previewImg {
+    width: 100%;
+    border-radius: 8px;
+    object-fit: cover;
+    margin-top: 0.5rem;
+  }
+}
+/*---------------------------------------------------
+                   SIDE BAR BLOCK
+-----------------------------------------------------*/
+.sideBar {
+        font-family: 'Ubuntu';
+        background-color: #F4F1DE;
+        flex-shrink: 0;
+        padding: 1.5rem;
+        border-radius: 12px;
+        width:250px;
+        max-width: 250px;
+        height: 80vh;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        box-sizing: border-box;
+        overflow-x: hidden;
+        overflow-y: hidden;
+  .errorMessage {
+    color:#E56B6F;
+    font-size: 0.9rem;
+    margin-top: 0.5rem;
+    text-align: center;
+    font-weight: 500;
+    animation: fadeInAndOut  3s ease-in-out forwards;
+  }
+
+  @keyframes fadeInAndOut {
+  0% { opacity: 0; }
+  10% { opacity: 1; }
+  90% { opacity: 1; }
+  100% { opacity: 0; }
+  }
+  h3 {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: #6D4789;
+    margin-bottom: 0.75rem;
+    border-bottom: 2px solid #6D4789;
+    padding-bottom: 0.5rem;
+    text-align: left;
+  }
+  .userBlock {
+    color:#15181F;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    .UserImg {
+    width: 70px;
+    height: 70px;
+    object-fit: cover;
+    border: 2px solid #EAAC8B;
+    }
+
+    .username {
+      font-weight: 600;
+      font-size: 1rem;
+      text-align: center;
+      margin: 0;
+    }
+    .userHeadline {
+      font-size: 0.8rem;
+      color: #6D4789;
+      margin: 0;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+
+    }
+    input {
+    font-family: 'Ubuntu';
+    margin: 0.1;
+
+        background-color: #F4F1DE;
+        flex: 1;
+        padding: 0.5rem 0.75rem;
+        border: 1px solid #EAAC8B;
+        border-radius: 6px;
+        font-size: 0.9rem;
+        transition: border 0.2s ease;
+        min-width: 0;
+
+      &:focus {
+        outline: none;
+        border-color: #C76B56;
+      }
+    }
+  }
+
+  .followers-list {
+    flex: 1;
+    overflow-y: auto;
+    overflow-x: hidden;
+    margin-bottom: 1rem;
+    padding-right: 0.25rem;
+
+    &::-webkit-scrollbar {
+      width: 6px;
+    }
+    &::-webkit-scrollbar-thumb {
+      background-color: #EAAC8B;
+      border-radius: 6px;
+    }
+    &::-webkit-scrollbar-thumb:hover {
+      background-color: #C76B56;
+    }
+  }
+
+  .follower {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    gap: 0.75rem;
+    padding: 0.75rem;
+
+    border-bottom: 2px solid #6D4789;
+    box-sizing: border-box;
+    background-color: #F4F1DE;
+
+    transition: background 0.2s ease;
+
+    &:hover {
+      background-color: #f7cbb4;
+    button {
+      opacity: 1;
+      visibility: visible;
+    }
+    }
+
+    &:last-child {
+      border-bottom: none;
+    }
+
+    .followerImg {
+      width: 45px;
+      height: 45px;
+      border-radius:0%;
+      object-fit: cover;
+      border: 2px solid #6D4789;
+      flex-shrink: 0;
+    }
+
+    .follower-info {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .followerName {
+        font-weight: 600;
+        color:#15181F;
+        margin: 0;
+        font-size: 0.95rem;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+
+    .followerHeadline {
+      font-size: 0.8rem;
+      color: #6D4789;
+      margin: 0;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    button {
+        margin-left: auto;
+        background-color: #E56B6F;
+        color: #F4F1DE;
+        border: none;
+        border-radius: 6px;
+        padding: 0.1rem 0.2rem;
+        font-size: 0.75rem;
+        cursor: pointer;
+        opacity: 0;
+        visibility: hidden;
+        transition: background 0.2s ease, opacity 0.2s ease;
+        flex-shrink: 0;
+
+      &:hover {
+        background-color: rgb(193, 16, 87);
+      }
+    }
+  }
+
+  .sideBarAdd {
+    display: flex;
+    gap: 0.5rem;
+    margin-top: 0.5rem;
+    width: 100%;
+    flex-shrink: 0;
+
+
+    input {
+        font-family: 'Ubuntu';
+        background-color: #F4F1DE;
+        flex: 1;
+        padding: 0.5rem 0.75rem;
+        border: 1px solid #EAAC8B;
+        border-radius: 6px;
+        font-size: 0.9rem;
+        transition: border 0.2s ease;
+        min-width: 0;
+
+      &:focus {
+        outline: none;
+        border-color: #C76B56;
+      }
+    }
+
+    button {
+        font-family: 'Ubuntu';
+        background-color: #6D4789;
+        color: #F4F1DE;
+        border: none;
+        border-radius: 6px;
+        padding: 0.5rem 0.8rem;
+        cursor: pointer;
+        font-weight: 600;
+        font-size: 0.9rem;
+        transition: background 0.2s ease;
+        white-space: nowrap;
+
+      &:hover {
+     background-color: #622d71;
+      color: #F4F1DE;
+      }
+    }
+  }
+}
+/*---------------------------------------------------
+                   NAV BAR BLOCK
+-----------------------------------------------------*/
+.navbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+   padding: 0.75rem 2rem;
+
+  .MainLogo {
+    height: 45px;
+
+  }
+
+  .navbarSearch {
+    font-family: "Ubuntu";
+    flex: 1;
+    max-width: 400px;
+    margin: 0 1.5rem;
+    padding: 0.5rem 1rem;
+    border: none;
+    border-radius: 8px;
+    font-size: 1rem;
+    background-color: #F4F1DE;
+    transition: box-shadow 0.2s ease;
+
+    &:focus {
+      outline: none;
+      box-shadow: 0 0 0 2px rgba(234, 172, 139, 0.4);
+    }
+  }
+
+  .navbarActions {
+
+    display: flex;
+    gap: 0.75rem;
+
+    button {
+      font-family: "Ubuntu";
+      background-color: #F4F1DE;
+      color: #6D4789;
+      font-weight: 600;
+      padding: 0.5rem 1rem;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+
+      &:hover {
+        background-color: #6D4789;
+        color: #F4F1DE;
+      }
+    }
+  }
+}

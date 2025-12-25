@@ -1,0 +1,37 @@
+{
+  "name": "hw6-rayhaan-ahmed",
+  "version": "1.0.0",
+  "description": "[![Review Assignment Due Date](https://classroom.github.com/assets/deadline-readme-button-22041afd0340ce965d47ae6ef1cefeee28c7c493a6346c4f15d667ab976d596c.svg)](https://classroom.github.com/a/iWYTdcKD)",
+  "main": "index.js",
+  "scripts": {
+    "start": "node src/index.js",
+    "test": "cross-env NODE_ENV=test npx jasmine"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "axios": "^1.13.2",
+    "axios-cookiejar-support": "^6.0.4",
+    "body-parser": "^2.2.0",
+    "cloudinary": "^2.8.0",
+    "connect-mongo": "^5.1.0",
+    "cookie-parser": "^1.4.7",
+    "cors": "^2.8.5",
+    "dotenv": "^17.2.3",
+    "express": "^4.21.2",
+    "express-session": "^1.18.2",
+    "md5": "^2.3.0",
+    "mongoose": "^8.20.0",
+    "multer": "^2.0.2",
+    "passport": "^0.7.0",
+    "passport-google-oauth20": "^2.0.0",
+    "streamifier": "^0.1.1",
+    "tough-cookie": "^6.0.0"
+  },
+  "devDependencies": {
+    "cross-env": "^10.1.0",
+    "jasmine": "^5.12.0",
+    "jasmine-reporters": "^2.5.2"
+  }
+}
